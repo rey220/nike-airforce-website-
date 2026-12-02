@@ -1,0 +1,156 @@
+.js-animations .topnav {
+    animation: fadeUp .4s ease both;
+}
+
+.js-animations .line-since .cur {
+    display: inline-block;
+    width: .05em;
+    height: .78em;
+    margin-left: .06em;
+    background: var(--color-text);
+    animation: blink .8s steps(1) infinite;
+}
+
+.js-animations .line-forever {
+    position: relative;
+}
+
+.js-animations .line-forever span {
+    display: inline-block;
+    animation: letterIn .5s ease both;
+}
+
+.js-animations .line-forever .sweep {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 30%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent);
+    transform: translateX(-120%);
+    pointer-events: none;
+}
+
+.js-animations .line-forever.sweeping .sweep {
+    animation: sweepMove 1.2s ease both;
+}
+
+.js-animations .hero-desc {
+    position: relative;
+}
+
+.js-animations .hero-desc .w {
+    display: inline-block;
+    filter: blur(9px);
+    opacity: .25;
+    transition: filter .7s ease, opacity .7s ease;
+}
+
+.js-animations .hero-desc.on .w {
+    filter: blur(0);
+    opacity: 1;
+}
+
+.js-animations .hero-desc .bar {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: 2px;
+    background: rgba(255, 255, 255, .9);
+    box-shadow: 0 0 12px rgba(255, 255, 255, .8);
+    opacity: 0;
+}
+
+.js-animations .hero-desc.on .bar {
+    animation: barSweep 1.8s ease both;
+}
+
+.js-animations .hero-desc.off {
+    opacity: 0;
+    transition: opacity .6s ease;
+}
+
+.js-animations .hero-action {
+    animation: fadeUp .5s .5s ease both;
+}
+
+.js-animations .shoe-stage {
+    animation: wipeRight .8s .15s cubic-bezier(.7, 0, .2, 1) both;
+}
+
+.js-animations .timeline {
+    animation: fadeUp .5s .55s ease both;
+}
+
+@keyframes blink {
+    0%, 55% {
+        opacity: 1;
+    }
+    56%, 100% {
+        opacity: 0;
+    }
+}
+
+@keyframes letterIn {
+    from {
+        opacity: 0;
+        filter: blur(8px);
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+@keyframes sweepMove {
+    from {
+        transform: translateX(-120%);
+    }
+    to {
+        transform: translateX(360%);
+    }
+}
+
+@keyframes barSweep {
+    0% {
+        left: 0;
+        opacity: 0;
+    }
+    8% {
+        opacity: 1;
+    }
+    85% {
+        opacity: 1;
+    }
+    100% {
+        left: 100%;
+        opacity: 0;
+    }
+}
+
+@keyframes wipeRight {
+    from {
+        opacity: 0;
+        clip-path: inset(0 0 0 100%);
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

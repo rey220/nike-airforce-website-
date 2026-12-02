@@ -1,0 +1,139 @@
+document.documentElement.classList.add("js-animations");
+
+var since = document.querySelector(".line-since");
+var sinceWord = since.textContent;
+var typeEl = document.createElement("span");
+var cursor = document.createElement("span");
+cursor.className = "cur";
+since.textContent = "";
+since.appendChild(typeEl);
+since.appendChild(cursor);
+
+function typeLoop() {
+    var i = 0;
+    function type() {
+        if (i <= sinceWord.length) {
+            typeEl.textContent = sinceWord.slice(0, i);
+            i++;
+            setTimeout(type, 140);
+        } else {
+            setTimeout(erase, 5000);
+        }
+    }
+    function erase() {
+        if (i > 0) {
+            i--;
+            typeEl.textContent = sinceWord.slice(0, i);
+            setTimeout(erase, 70);
+        } else {
+            setTimeout(typeLoop, 900);
+        }
+    }
+    type();
+}
+
+var year = document.querySelector(".line-year");
+var yearTarget = year.textContent;
+
+function scrambleLoop() {
+    var locked = 0;
+    function frame() {
+        var out = "";
+        for (var k = 0; k < yearTarget.length; k++) {
+            out += (k < locked) ? yearTarget[k] : Math.floor(Math.random() * 10);
+        }
+        year.textContent = out;
+        if (locked < yearTarget.length) {
+            locked++;
+            setTimeout(frame, 160);
+        } else {
+            setTimeout(scrambleLoop, 5000);
+        }
+    }
+    frame();
+}
+
+var forever = document.querySelector(".line-forever");
+var letters = forever.textContent.split("");
+forever.innerHTML = letters.map(function (letter, index) {
+    return '<span style="animation-delay:' + (index * 0.07) + 's">' + letter + '</span>';
+}).join("") + '<span class="sweep"></span>';
+
+function foreverLoop() {
+    forever.classList.remove("sweeping");
+    void forever.offsetWidth;
+    forever.classList.add("sweeping");
+    setTimeout(foreverLoop, 6000);
+}
+
+var desc = document.querySelector(".hero-desc");
+var words = desc.textContent.trim().split(" ");
+desc.innerHTML = words.map(function (word, index) {
+    return '<span class="w" style="transition-delay:' + (index * 0.09) + 's">' + word + '</span>';
+}).join(" ") + '<span class="bar"></span>';
+
+function focusLoop() {
+    desc.classList.remove("off");
+    desc.classList.remove("on");
+    void desc.offsetWidth;
+    desc.classList.add("on");
+    setTimeout(function () {
+        desc.classList.add("off");
+        setTimeout(focusLoop, 800);
+    }, 6000);
+}
+
+typeLoop();
+scrambleLoop();
+foreverLoop();
+focusLoop();
+
+var shoeStage = document.getElementById("shoeStage");
+if (shoeStage) {
+    var shoeTrack = document.getElementById("shoeTrack");
+    var shoeCaption = document.getElementById("shoeCaption");
+    var shoeDots = Array.prototype.slice.call(document.querySelectorAll(".shoe-dot"));
+    var shoeSlides = Array.prototype.slice.call(document.querySelectorAll(".shoe-slide"));
+    var shoeCount = shoeSlides.length;
+    var shoeIndex = 0;
+    var shoeTimer = null;
+    function shoeShow(i) {
+        shoeIndex = (i + shoeCount) % shoeCount;
+        shoeTrack.style.transform = "translateX(-" + (shoeIndex * 100) + "%)";
+        shoeCaption.style.opacity = 0;
+        setTimeout(function () {
+            shoeCaption.textContent = shoeSlides[shoeIndex].dataset.name + " \u2014 " + shoeSlides[shoeIndex].dataset.price;
+            shoeCaption.style.opacity = 1;
+        }, 150);
+        shoeDots.forEach(function (d, k) {
+            d.classList.toggle("is-active", k === shoeIndex);
+        });
+    }
+    function shoeStart() {
+        shoeStop();
+        shoeTimer = setInterval(function () { shoeShow(shoeIndex + 1); }, 1800);
+    }
+    function shoeStop() {
+        if (shoeTimer) {
+            clearInterval(shoeTimer);
+            shoeTimer = null;
+        }
+    }
+    shoeStage.addEventListener("mouseenter", shoeStart);
+    shoeStage.addEventListener("mouseleave", function () {
+        shoeStop();
+        shoeShow(0);
+    });
+    shoeDots.forEach(function (d) {
+        d.addEventListener("click", function () {
+            shoeStop();
+            shoeShow(+d.dataset.slide);
+        });
+    });
+    shoeStage.addEventListener("click", function (e) {
+        if (e.target.closest(".shoe-dot")) {
+            return;
+        }
+        shoeShow(shoeIndex + 1);
+    });
+}
