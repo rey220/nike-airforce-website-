@@ -62,6 +62,16 @@ img {
     font-weight: 600;
 }
 
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(28px, 6vw, 96px);
+}
+
+.nav-toggle {
+    display: none;
+}
+
 .hero {
     flex: 1;
     display: grid;
@@ -204,6 +214,10 @@ img {
         padding: 28px 32px 8px;
     }
 
+    .nav-links {
+        gap: clamp(20px, 4vw, 48px);
+    }
+
     .hero {
         gap: 20px;
         padding: 20px 48px 32px;
@@ -232,6 +246,10 @@ img {
     .topnav {
         gap: 18px;
         padding: 24px 20px 6px;
+    }
+
+    .nav-links {
+        gap: 18px;
     }
 
     .nav-link {
@@ -281,6 +299,9 @@ img {
     .topnav {
         gap: 10px;
         padding: 18px 16px 4px;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        position: relative;
     }
 
     .nav-link {
@@ -291,6 +312,75 @@ img {
 
     .nav-link-home {
         padding: 9px 16px;
+    }
+
+    .nav-toggle {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        background: none;
+        border: 0;
+        cursor: pointer;
+    }
+
+    .nav-toggle span {
+        display: block;
+        width: 26px;
+        height: 2px;
+        background: var(--color-text);
+        transition: transform .3s ease, opacity .3s ease;
+    }
+
+    .topnav.nav-open .nav-toggle span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .topnav.nav-open .nav-toggle span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .topnav.nav-open .nav-toggle span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 8px 20px 16px;
+        background: var(--color-bg);
+        border-top: 1px solid var(--color-hairline);
+        border-bottom: 1px solid var(--color-hairline);
+        opacity: 0;
+        transform: translateY(-10px);
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
+    }
+
+    .topnav.nav-open .nav-links {
+        opacity: 1;
+        transform: translateY(0);
+        visibility: visible;
+        pointer-events: auto;
+        transition: opacity .3s ease, transform .3s ease;
+    }
+
+    .nav-links .nav-link {
+        font-size: 15px;
+        letter-spacing: .22em;
+        padding: 12px 0;
     }
 
     .hero {

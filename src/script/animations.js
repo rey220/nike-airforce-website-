@@ -137,3 +137,36 @@ if (shoeStage) {
         shoeShow(shoeIndex + 1);
     });
 }
+
+var navToggle = document.getElementById("navToggle");
+var topnav = document.getElementById("topnav");
+if (navToggle && topnav) {
+    function navClose() {
+        topnav.classList.remove("nav-open");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.setAttribute("aria-label", "Open menu");
+    }
+    navToggle.addEventListener("click", function () {
+        var open = topnav.classList.toggle("nav-open");
+        navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+    Array.prototype.slice.call(topnav.querySelectorAll(".nav-links a")).forEach(function (link) {
+        link.addEventListener("click", navClose);
+    });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+            navClose();
+        }
+    });
+    document.addEventListener("click", function (e) {
+        if (!topnav.contains(e.target)) {
+            navClose();
+        }
+    });
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 600) {
+            navClose();
+        }
+    });
+}
