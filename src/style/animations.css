@@ -226,3 +226,109 @@
         animation: cardFocus 1.1s ease backwards;
     }
 }
+
+.js-animations .about-slide {
+    opacity: 0;
+    transition: opacity .84s ease;
+    pointer-events: none;
+}
+
+.js-animations .about-slide.is-active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@keyframes eyebrowBlink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.js-animations .eyebrow-cursor {
+    animation: eyebrowBlink .8s steps(1) infinite;
+}
+
+@keyframes aboutLetterIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px) rotate(4deg);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.js-animations .about-headline .ch {
+    opacity: 0;
+}
+
+.js-animations .about-slide.is-active .ch {
+    animation: aboutLetterIn .6s cubic-bezier(.2, .85, .25, 1) both;
+    animation-delay: var(--d, 0s);
+}
+
+@keyframes aboutDescLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-44px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.js-animations .about-desc {
+    opacity: 0;
+}
+
+.js-animations .about-slide.is-active .about-desc {
+    animation: aboutDescLeft 1.26s ease .45s both;
+}
+
+@keyframes aboutDescRight {
+    from {
+        opacity: 0;
+        transform: translateX(44px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.js-animations .about-slide:nth-child(2).is-active .about-desc {
+    animation-name: aboutDescRight;
+}
+
+@keyframes aboutPhotoIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.js-animations .about-photo {
+    opacity: 0;
+}
+
+.js-animations .about-slide.is-active .about-photo {
+    animation: aboutPhotoIn 1.1s ease .15s both;
+}
+
+@media (max-width: 600px) {
+    .js-animations .timeline-item {
+        animation: tlFade 9.6s ease infinite;
+    }
+
+    .js-animations .timeline-item:nth-child(3) {
+        animation-delay: 3.2s;
+    }
+
+    .js-animations .timeline-item:nth-child(4) {
+        animation-delay: 6.4s;
+    }
+}
