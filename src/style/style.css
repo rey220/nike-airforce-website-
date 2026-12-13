@@ -215,6 +215,10 @@ img {
     text-align: right;
 }
 
+.timeline .tl-year::after {
+    content: "\00A0\2022\00A0";
+}
+
 @media (max-width: 1180px) {
     .topnav {
         gap: clamp(20px, 4vw, 48px);
@@ -420,15 +424,38 @@ img {
     }
 
     .timeline {
-        flex-direction: column;
-        gap: 8px;
-        padding: 18px 20px 24px;
-        font-size: 14px;
+        display: grid;
+        grid-template-columns: 1fr;
+        place-items: center;
+        padding: 26px 20px 34px;
+        text-align: center;
     }
 
-    .timeline span:nth-child(2),
-    .timeline span:nth-child(3) {
-        text-align: left;
+    .timeline .tl-item {
+        grid-area: 1 / 1;
+    }
+
+    .timeline .tl-year {
+        display: block;
+        font-family: var(--font-serif);
+        font-size: 48px;
+        font-weight: 500;
+        font-style: italic;
+        line-height: 1;
+    }
+
+    .timeline .tl-year::after {
+        content: none;
+    }
+
+    .timeline .tl-label {
+        display: block;
+        margin-top: 10px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: .24em;
+        text-transform: uppercase;
+        color: var(--color-muted);
     }
 }
 
