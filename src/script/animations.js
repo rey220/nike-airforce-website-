@@ -97,21 +97,51 @@ if (shoeStage) {
     var shoeCount = shoeSlides.length;
     var shoeIndex = 0;
     var shoeTimer = null;
-    function shoeShow(i) {
-        shoeIndex = (i + shoeCount) % shoeCount;
-        shoeTrack.style.transform = "translateX(-" + (shoeIndex * 100) + "%)";
+    var shoeClone = shoeSlides[0].cloneNode(true);
+    shoeClone.setAttribute("aria-hidden", "true");
+    shoeTrack.appendChild(shoeClone);
+    function shoeCaptionShow(realIndex) {
         shoeCaption.style.opacity = 0;
         setTimeout(function () {
-            shoeCaption.textContent = shoeSlides[shoeIndex].dataset.name + " \u2014 " + shoeSlides[shoeIndex].dataset.price;
+            shoeCaption.textContent = shoeSlides[realIndex].dataset.name + " — " + shoeSlides[realIndex].dataset.price;
             shoeCaption.style.opacity = 1;
         }, 150);
         shoeDots.forEach(function (d, k) {
-            d.classList.toggle("is-active", k === shoeIndex);
+            d.classList.toggle("is-active", k === realIndex);
         });
+    }
+    function shoeSnapTo(realIndex) {
+        shoeTrack.style.transition = "none";
+        shoeTrack.style.transform = "translateX(-" + (realIndex * 100) + "%)";
+        void shoeTrack.offsetWidth;
+        shoeTrack.style.transition = "";
+        shoeIndex = realIndex;
+    }
+    function shoeShow(i) {
+        if (i === shoeCount) {
+            shoeIndex = shoeCount;
+            shoeTrack.style.transform = "translateX(-" + (shoeCount * 100) + "%)";
+            shoeCaptionShow(0);
+            setTimeout(function () {
+                if (shoeIndex === shoeCount) {
+                    shoeSnapTo(0);
+                }
+            }, 700);
+            return;
+        }
+        shoeIndex = (i + shoeCount) % shoeCount;
+        shoeTrack.style.transform = "translateX(-" + (shoeIndex * 100) + "%)";
+        shoeCaptionShow(shoeIndex);
+    }
+    function shoeNext() {
+        if (shoeIndex === shoeCount) {
+            return;
+        }
+        shoeShow(shoeIndex + 1);
     }
     function shoeStart() {
         shoeStop();
-        shoeTimer = setInterval(function () { shoeShow(shoeIndex + 1); }, 1800);
+        shoeTimer = setInterval(shoeNext, 1800);
     }
     function shoeStop() {
         if (shoeTimer) {
@@ -119,14 +149,24 @@ if (shoeStage) {
             shoeTimer = null;
         }
     }
+    shoeTrack.addEventListener("transitionend", function (e) {
+        if (e.target === shoeTrack && e.propertyName === "transform" && shoeIndex === shoeCount) {
+            shoeSnapTo(0);
+        }
+    });
     shoeStage.addEventListener("mouseenter", shoeStart);
     shoeStage.addEventListener("mouseleave", function () {
         shoeStop();
-        shoeShow(0);
+        if (shoeIndex !== shoeCount) {
+            shoeShow(0);
+        }
     });
     shoeDots.forEach(function (d) {
         d.addEventListener("click", function () {
             shoeStop();
+            if (shoeIndex === shoeCount) {
+                shoeSnapTo(0);
+            }
             shoeShow(+d.dataset.slide);
         });
     });
@@ -134,7 +174,7 @@ if (shoeStage) {
         if (e.target.closest(".shoe-dot")) {
             return;
         }
-        shoeShow(shoeIndex + 1);
+        shoeNext();
     });
 }
 
