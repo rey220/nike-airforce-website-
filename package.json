@@ -1,0 +1,12 @@
+{
+  "name": "nike-airforce-website",
+  "version": "1.0.0",
+  "description": "Nike Air Force 1 landing page — Since 1982 Forever",
+  "private": true,
+  "scripts": {
+    "start": "serve ."
+  },
+  "devDependencies": {
+    "serve": "^14.2.8"
+  }
+}
